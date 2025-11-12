@@ -1,59 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🛍️ **Toko Serbaguna — Laravel E-Commerce dengan WhatsApp Checkout**
+
+<!-- <p align="center">
+  <img src="public/screenshots/homepage.png" alt="Toko Serbaguna Screenshot" width="600"/>
+</p> -->
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <b>Toko Serbaguna</b> adalah aplikasi e-commerce ringan berbasis Laravel untuk menjual produk fisik dan voucher digital, dengan integrasi checkout langsung ke WhatsApp admin.
 </p>
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ **Fitur Utama**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+-   📱 **Mobile-First Design** — UI responsif dan ringan, dioptimalkan untuk perangkat mobile.
+-   🛒 **Shopping Cart** — Sistem keranjang belanja dinamis dengan counter dan total harga real-time.
+-   💬 **WhatsApp Integration** — Checkout otomatis membuka chat ke admin toko dengan detail pesanan.
+-   📦 **Mixed Products** — Mendukung dua jenis produk:
+    -   **Produk Fisik** (barang kirim)
+    -   **Voucher Digital** (kode otomatis dikirim setelah checkout)
+-   🔧 **JSON Configuration** — Data produk, pengaturan toko, dan konfigurasi disimpan dalam file JSON sederhana.
+-   ⚡ **Real-time Updates** — Update jumlah dan total harga secara instan tanpa reload halaman.
+-   🧾 **Riwayat Pesanan (Orders)** — Tabel order dan order_items untuk menyimpan transaksi pelanggan.
+-   🔐 **Role Management (Admin & User)** — Admin dapat mengelola produk, pengguna, dan laporan.
+-   🪄 **Dashboard Admin** — Panel admin untuk mengatur produk, stok, harga, dan laporan transaksi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🧠 **Teknologi yang Digunakan**
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Komponen   | Teknologi                                      |
+| ---------- | ---------------------------------------------- |
+| Backend    | Laravel 11 (PHP 8+)                            |
+| Database   | MySQL / Postgresql                             |
+| Frontend   | Blade, TailwindCSS, Alpine.js                  |
+| Integrasi  | WhatsApp Checkout API (WuzAPI / WhatsApp Link) |
+| Deployment | Easypanel / Laravel Sail / Localhost           |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🗂️ **Struktur Database**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Tabel         | Deskripsi                                     |
+| ------------- | --------------------------------------------- |
+| `users`       | Menyimpan data pengguna (admin & user biasa). |
+| `roles`       | Daftar role (`admin`, `user`).                |
+| `products`    | Menyimpan data produk fisik dan digital.      |
+| `orders`      | Menyimpan data pesanan pengguna.              |
+| `order_items` | Detail item yang dibeli dalam setiap pesanan. |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## ⚙️ **Instalasi & Setup**
 
-## Contributing
+### 1️⃣ Clone Repository
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+git clone https://github.com/luqni/toko-wa.git
+cd toko-wa
+```
 
-## Code of Conduct
+### 2️⃣ Install Dependencies
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+npm install && npm run build
+```
 
-## Security Vulnerabilities
+### 3️⃣ Copy File .env
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env
+```
 
-## License
+### 4️⃣ Generate App Key
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan key:generate
+```
+
+## ✨ **📜 Lisensi**
+
+Proyek ini dirilis di bawah lisensi MIT License — bebas digunakan dan dimodifikasi.
